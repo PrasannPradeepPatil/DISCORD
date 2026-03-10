@@ -18,9 +18,11 @@ public class Process {
 
     public void parseJSON1(){
         try{
+            //Read file 
             InputStream is = getClass().getClassLoader().getResourceAsStream("events.json");
 
             if (is != null) {
+                //Parse JSON 
                 Gson gson = new Gson();
                 JsonObject json = gson.fromJson(new InputStreamReader(is), JsonObject.class);
 
@@ -28,6 +30,12 @@ public class Process {
                 if (events != null && events.isJsonArray()) {
                     for (JsonElement event : events.getAsJsonArray()) {
                         JsonObject eventObj = event.getAsJsonObject();
+
+                        //check safety
+                        //if eventObj does not have key ; get will return null and getAsInt() will throw error 
+                        if(eventObj.has("id")){
+
+                        }
                         
                         // Get simple properties
                         int id = eventObj.get("id").getAsInt();
@@ -96,6 +104,12 @@ public class Process {
                 JsonNode events = json.get("events");
                 if (events != null && events.isArray()) {
                     for (JsonNode event : events) {
+
+                        //check safety
+                        //if eventObj does not have key ; get will return null and getAsInt() will throw error 
+                        if(event.has("id")){
+
+                        }
                         
                         // Get simple properties
                         int id = event.get("id").asInt();
@@ -163,9 +177,10 @@ public class Process {
             if (is != null) {
                 Gson gson = new Gson();
                 EventsList eventsList = gson.fromJson(new InputStreamReader(is), EventsList.class);
-
                 
                 for (Event event : eventsList.getEvents()) {
+                    //check safety
+                    //If json does not have the id then default value is assigned 
                     
                     // Get simple properties
                     System.out.println("ID: " + event.getId());
@@ -205,7 +220,6 @@ public class Process {
             System.out.println("Exception: " + e);
         }
     }
-
 
     public void parseJSON4(){
         try{
@@ -216,6 +230,8 @@ public class Process {
                 EventsList eventsList = objectMapper.readValue(is, EventsList.class);
                 
                 for (Event event : eventsList.getEvents()) {
+                    //check safety
+                    //If json does not have the id then default value is assigned 
                     
                     // Get simple properties
                     System.out.println("ID: " + event.getId());
@@ -255,7 +271,6 @@ public class Process {
             System.out.println("Exception: " + e);
         }
     }
-
 
 
 

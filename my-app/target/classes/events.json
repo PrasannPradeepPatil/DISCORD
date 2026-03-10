@@ -11,7 +11,7 @@
                 "street": "123 Market St",
                 "city": "San Francisco",
                 "zipcode": 94105
-            },
+            ,
 
             "roles": ["admin", "moderator"],
 

@@ -8,6 +8,6 @@ import com.mycompany.app.service.Process;
 public class App {
     public static void main(String[] args) {
         Process p = new Process();
-        p.parseJSON4();
+        p.parseJSON1();
     }
 }
